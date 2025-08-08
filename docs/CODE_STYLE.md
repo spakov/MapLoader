@@ -1,0 +1,14 @@
+# Code style
+- `enum`s: should be singular for non-Flags and plural for Flags
+- Description of what classes actually are for
+- Reformat
+- Use `LoggerHelper`
+- `private` instance variables start with `_`
+- Verify `_logger` scope
+- `? ... : ...`: fix indent [(1)](#1)
+- `blah\r\n.blah`: fix indent [(2)](#2)
+- Remove useless `this.`
+- `{ }` => `{\r\n}`
+- Object initialization: fix indent [(3)](#3)
+- Multiline method calls: fix indent [(4)](#4)
+- Comments wrap at 80 characters, when possible
