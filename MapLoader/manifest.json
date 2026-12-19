@@ -1,7 +1,7 @@
 {
   "Name": "Map Loader",
   "Author": "Spakov",
-  "Version": "1.0.0",
+  "Version": "1.0.4",
   "Description": "An easy but highly flexible way to get your map in the game.",
   "UniqueID": "Spakov.MapLoader",
   "EntryDLL": "MapLoader.dll",

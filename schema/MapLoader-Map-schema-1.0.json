@@ -1,0 +1,1794 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/spakov/MapLoader/raw/refs/heads/release/v1.0/schema/MapLoader-Map-schema-1.0.json",
+  "type": "object",
+  "properties": {
+    "MapFile": {
+      "description": "The map file (.tmx) itself.",
+      "type": "string"
+    },
+    "Name": {
+      "description": "The name of the map as displayed in the game. Not needed if you are configuring a farm but required otherwise.",
+      "type": "string"
+    },
+    "DefaultEntryPoint": {
+      "type": "object",
+      "properties": {
+        "X": {
+          "description": "X coordinate.",
+          "type": "integer"
+        },
+        "Y": {
+          "description": "Y coordinate.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "X",
+        "Y"
+      ],
+      "description": "The location on the map to appear when warping from another location that doesn't specify where on the map to appear."
+    },
+    "Game": {
+      "type": "object",
+      "properties": {
+        "SignDownArrow": {
+          "description": "Whether to replace _ with a down arrow in sign text.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [],
+      "description": "Game settings associated with the map."
+    },
+    "GroundItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "MaximumOnGround": {
+            "description": "The maximum number of items of this set of ground items to spawn on the ground.",
+            "type": "integer",
+            "default": 3,
+            "minimum": 0
+          },
+          "Area": {
+            "type": "object",
+            "properties": {
+              "Height": {
+                "description": "The height of the area.",
+                "type": "integer",
+                "default": 1,
+                "minimum": 1
+              },
+              "Width": {
+                "description": "The width of the area.",
+                "type": "integer",
+                "default": 1,
+                "minimum": 1
+              },
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The top-left corner of the area."
+              }
+            },
+            "required": [],
+            "description": "The area of this set of ground items."
+          },
+          "ItemSets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MaximumPerDay": {
+                  "description": "The maximum number of items from this set that can spawn daily.",
+                  "type": "integer",
+                  "default": 3,
+                  "minimum": 0
+                },
+                "During": {
+                  "type": "object",
+                  "properties": {
+                    "Fall": {
+                      "description": "During fall.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Spring": {
+                      "description": "During spring.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Summer": {
+                      "description": "During summer.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Winter": {
+                      "description": "During winter.",
+                      "type": "boolean",
+                      "default": false
+                    }
+                  },
+                  "required": [],
+                  "description": "The seasons during which items from this set should spawn."
+                },
+                "Items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "Chance": {
+                        "description": "The percent chance that this item should spawn, if selected.",
+                        "type": "integer",
+                        "default": 25,
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "GameItem": {
+                        "description": "The game name or ID of this item.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "GameItem"
+                    ]
+                  },
+                  "required": [],
+                  "description": "Items from the set that should be randomly selected to spawn."
+                }
+              },
+              "required": []
+            },
+            "required": [],
+            "description": "Sets of items to spawn in this set of ground items."
+          }
+        },
+        "required": []
+      },
+      "required": [],
+      "description": "Items to randomly spawn on the ground."
+    },
+    "Indoors": {
+      "type": "object",
+      "properties": {
+        "IsGreenhouse": {
+          "description": "Whether to treat the map as a greenhouse in terms of game logic.",
+          "type": "boolean",
+          "default": false
+        },
+        "TreatAsOutdoors": {
+          "description": "Whether to treat the map as if it's outdoors in terms of game logic (e.g., yielding coal when breaking rocks).",
+          "type": "boolean",
+          "default": false
+        },
+        "WaterLogic": {
+          "description": "Whether to enable indoors water logic to support, e.g., fishing.",
+          "type": "boolean",
+          "default": false
+        },
+        "Lighting": {
+          "type": "object",
+          "properties": {
+            "IgnoreLightingTiles": {
+              "description": "Whether to ignore lighting tiles on the 'Front' and 'Buildings' map layers.",
+              "type": "boolean",
+              "default": false
+            },
+            "AmbientLighting": {
+              "type": "object",
+              "properties": {
+                "Daytime": {
+                  "type": "object",
+                  "properties": {
+                    "Blue": {
+                      "description": "The blue component.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "Green": {
+                      "description": "The green component.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "Red": {
+                      "description": "The red component.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "Blue",
+                    "Green",
+                    "Red"
+                  ],
+                  "description": "The value to subtract from white to use as daytime ambient lighting."
+                },
+                "Nighttime": {
+                  "type": "object",
+                  "properties": {
+                    "Blue": {
+                      "description": "The blue component.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "Green": {
+                      "description": "The green component.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "Red": {
+                      "description": "The red component.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "Blue",
+                    "Green",
+                    "Red"
+                  ],
+                  "description": "The value to subtract from white to use as nighttime ambient lighting."
+                }
+              },
+              "required": [],
+              "description": "Indoors ambient lighting settings."
+            },
+            "WindowLights": {
+              "type": "object",
+              "properties": {
+                "AppendMode": {
+                  "description": "Whether to replace the window light settings defined in the map's properties ('WindowLight' in the .tmx file) or to add to them.",
+                  "$ref": "#/$defs/AppendMode"
+                },
+                "WindowLightTiles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "LightType": {
+                        "description": "The type of light to apply to the window light tile.",
+                        "$ref": "#/$defs/LightType"
+                      },
+                      "At": {
+                        "type": "object",
+                        "properties": {
+                          "X": {
+                            "description": "X coordinate.",
+                            "type": "integer"
+                          },
+                          "Y": {
+                            "description": "Y coordinate.",
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "X",
+                          "Y"
+                        ],
+                        "description": "The location on the map of the window light tile."
+                      }
+                    },
+                    "required": []
+                  },
+                  "required": [],
+                  "description": "Indoors window lights."
+                }
+              },
+              "required": [
+                "AppendMode"
+              ],
+              "description": "Window light settings for the map."
+            }
+          },
+          "required": [],
+          "description": "Indoors lighting settings."
+        }
+      },
+      "required": [],
+      "description": "Indoors-specific settings."
+    },
+    "Lamps": {
+      "type": "object",
+      "properties": {
+        "AppendMode": {
+          "description": "Whether to replace the day-and-night-tile and light settings defined in the map's properties ('DayTiles', 'NightTiles', and 'Light' in the .tmx file) or to add to them.",
+          "$ref": "#/$defs/AppendMode"
+        },
+        "LampTiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Layer": {
+                "description": "The map layer in the .tmx file at which to apply the lamp.",
+                "type": "string",
+                "not": {
+                  "pattern": "[ ]"
+                }
+              },
+              "LightType": {
+                "description": "The type of light to apply to the lamp.",
+                "$ref": "#/$defs/LightType"
+              },
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location on the map of the lamp tile."
+              },
+              "TileID": {
+                "type": "object",
+                "properties": {
+                  "Day": {
+                    "description": "The index in the tilesheet associated with the lamp to use as the day image.",
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "Night": {
+                    "description": "The index in the tilesheet associated with the lamp to use as the night image.",
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "Day",
+                  "Night"
+                ],
+                "description": "Tile IDs to use for the lamp."
+              }
+            },
+            "required": [
+              "Layer"
+            ]
+          },
+          "required": [],
+          "description": "Map lamps."
+        }
+      },
+      "required": [
+        "AppendMode"
+      ],
+      "description": "Lamp settings for the map."
+    },
+    "Logic": {
+      "type": "object",
+      "properties": {
+        "Caskable": {
+          "description": "Whether casks can be placed on this map.",
+          "type": "boolean",
+          "default": false
+        },
+        "KeepPlayerCentered": {
+          "description": "Whether to keep the viewport centered on the player on this map.",
+          "type": "boolean",
+          "default": false
+        },
+        "PassOutSafe": {
+          "description": "Whether to mark the map as safe for passing out with no penalty.",
+          "type": "boolean",
+          "default": false
+        },
+        "ScreenshotRegion": {
+          "type": "object",
+          "properties": {
+            "Height": {
+              "description": "The height of the area.",
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            },
+            "Width": {
+              "description": "The width of the area.",
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            },
+            "At": {
+              "type": "object",
+              "properties": {
+                "X": {
+                  "description": "X coordinate.",
+                  "type": "integer"
+                },
+                "Y": {
+                  "description": "Y coordinate.",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "X",
+                "Y"
+              ],
+              "description": "The top-left corner of the area."
+            }
+          },
+          "required": [],
+          "description": "The region of the map that will be used for screenshots. Defaults to the entire map."
+        },
+        "ViewportClamp": {
+          "type": "object",
+          "properties": {
+            "Height": {
+              "description": "The height of the area.",
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            },
+            "Width": {
+              "description": "The width of the area.",
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            },
+            "At": {
+              "type": "object",
+              "properties": {
+                "X": {
+                  "description": "X coordinate.",
+                  "type": "integer"
+                },
+                "Y": {
+                  "description": "Y coordinate.",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "X",
+                "Y"
+              ],
+              "description": "The top-left corner of the area."
+            }
+          },
+          "required": [],
+          "description": "The region of the map to which to confine the viewport. Defaults to the entire map."
+        }
+      },
+      "required": [],
+      "description": "Map logic settings."
+    },
+    "Music": {
+      "type": "object",
+      "properties": {
+        "IgnoreOnWindyFallDays": {
+          "description": "Whether to fall back to the game's default behavior on windy fall days.",
+          "type": "boolean",
+          "default": false
+        },
+        "IgnoreWhileRaining": {
+          "description": "Whether to fall back to the game's default behavior while it's raining.",
+          "type": "boolean",
+          "default": false
+        },
+        "Playlist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "AudioCue": {
+                "description": "(no translation:doc.map.music.playlist.audio-cue)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "AudioCue"
+            ]
+          },
+          "required": [],
+          "description": "Game music tracks to play. One per day is randomly selected by the game."
+        },
+        "IgnoreDuring": {
+          "type": "object",
+          "properties": {
+            "Fall": {
+              "description": "During fall.",
+              "type": "boolean",
+              "default": false
+            },
+            "Spring": {
+              "description": "During spring.",
+              "type": "boolean",
+              "default": false
+            },
+            "Summer": {
+              "description": "During summer.",
+              "type": "boolean",
+              "default": false
+            },
+            "Winter": {
+              "description": "During winter.",
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "required": [],
+          "description": "The seasons during which music behavior will fall back to the game's default behavior."
+        }
+      },
+      "required": [],
+      "description": "Music to play on the map."
+    },
+    "Outdoors": {
+      "type": "object",
+      "properties": {
+        "ArtifactSpots": {
+          "type": "object",
+          "properties": {
+            "Artifacts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Chance": {
+                    "description": "The percent chance that this artifact will be dug up.",
+                    "type": "integer",
+                    "default": 25,
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "GameItem": {
+                    "description": "The game name or ID of the artifact.",
+                    "type": "string"
+                  },
+                  "During": {
+                    "type": "object",
+                    "properties": {
+                      "Fall": {
+                        "description": "During fall.",
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "Spring": {
+                        "description": "During spring.",
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "Summer": {
+                        "description": "During summer.",
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "Winter": {
+                        "description": "During winter.",
+                        "type": "boolean",
+                        "default": false
+                      }
+                    },
+                    "required": [],
+                    "description": "The seasons during which this artifact has a chance to be dug up."
+                  },
+                  "StackSize": {
+                    "type": "object",
+                    "properties": {
+                      "Maximum": {
+                        "description": "The maximum value of the range.",
+                        "type": "integer",
+                        "default": 1
+                      },
+                      "Minimum": {
+                        "description": "The minimum value of the range.",
+                        "type": "integer",
+                        "default": 1
+                      }
+                    },
+                    "required": [],
+                    "description": "The number of artifacts that have a chance to be dug up, chosen randomly between Minimum and Maximum. Default is always 1."
+                  }
+                },
+                "required": [
+                  "GameItem"
+                ]
+              },
+              "required": [],
+              "description": "An artifact that has a chance to be dug up from an artifact spot. (Note that this doesn't need to be an artifact, it can be any '(O)' item!)"
+            }
+          },
+          "required": [],
+          "description": "Map artifact spots settings."
+        },
+        "Basics": {
+          "type": "object",
+          "properties": {
+            "Buildable": {
+              "description": "Can the player construct buildings here?",
+              "type": "boolean",
+              "default": true
+            },
+            "DigClayChance": {
+              "description": "The percent chance that digging in the dirt will yield clay.",
+              "type": "integer",
+              "default": 5,
+              "minimum": 0,
+              "maximum": 100
+            },
+            "DirtDecayChance": {
+              "description": "The percent chance that an empty tilled dirt tile will return to untilled dirt overnight.",
+              "type": "integer",
+              "default": 10,
+              "minimum": 0,
+              "maximum": 100
+            },
+            "GiantCrops": {
+              "description": "Whether to allow giant crops to grow.",
+              "type": "boolean",
+              "default": true
+            },
+            "GreenRainSpawns": {
+              "description": "Whether special trees and debris can spawn after a green rain.",
+              "type": "boolean",
+              "default": true
+            },
+            "Plantable": {
+              "description": "Can the player plant crops here?",
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [],
+          "description": "Basic outdoors location parameters."
+        },
+        "DailyStumps": {
+          "type": "object",
+          "properties": {
+            "AppendMode": {
+              "description": "Whether to replace stumps defined in the map's properties (Stumps in the .tmx file) or to add to them.",
+              "$ref": "#/$defs/AppendMode"
+            },
+            "At": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "List of locations."
+            }
+          },
+          "required": [
+            "AppendMode"
+          ],
+          "description": "Locations on the map to spawn daily stumps, like in the Secret Woods."
+        },
+        "Debris": {
+          "type": "object",
+          "properties": {
+            "SpawnOnNewMonth": {
+              "description": "Whether to spawn debris on the first day of a new month.",
+              "type": "boolean",
+              "default": true
+            },
+            "SpawnOnNewYear": {
+              "description": "Whether to spawn debris on the first day of a new year.",
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [],
+          "description": "Map debris settings (weeds, stones, twigs, etc.)."
+        },
+        "FishingAreas": {
+          "type": "object",
+          "properties": {
+            "CrabPotJunkChance": {
+              "description": "The percent chance that the player will catch junk in a crab pot. Ignored when the player has the Mariner profession.",
+              "type": "integer",
+              "default": 20,
+              "minimum": 0,
+              "maximum": 100
+            },
+            "DefaultType": {
+              "description": "The default type of fishing area for the entire map. Other fishing areas get layered on top of this one.",
+              "$ref": "#/$defs/FishingAreaType"
+            },
+            "MakeOceanTropical": {
+              "description": "Whether to make ocean fish tropical, like on Ginger Island.",
+              "type": "boolean",
+              "default": false
+            },
+            "DesertFish": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Height": {
+                    "description": "The height of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "Width": {
+                    "description": "The width of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "At": {
+                    "type": "object",
+                    "properties": {
+                      "X": {
+                        "description": "X coordinate.",
+                        "type": "integer"
+                      },
+                      "Y": {
+                        "description": "Y coordinate.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "X",
+                      "Y"
+                    ],
+                    "description": "The top-left corner of the area."
+                  }
+                },
+                "required": []
+              },
+              "required": [],
+              "description": "Areas on the map to find desert fish, like in the pond outside the Skull Cavern in the Desert."
+            },
+            "LakeFish": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Height": {
+                    "description": "The height of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "Width": {
+                    "description": "The width of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "At": {
+                    "type": "object",
+                    "properties": {
+                      "X": {
+                        "description": "X coordinate.",
+                        "type": "integer"
+                      },
+                      "Y": {
+                        "description": "Y coordinate.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "X",
+                      "Y"
+                    ],
+                    "description": "The top-left corner of the area."
+                  }
+                },
+                "required": []
+              },
+              "required": [],
+              "description": "Areas on the map to find lake fish, like on the Mountain."
+            },
+            "OceanFish": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Height": {
+                    "description": "The height of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "Width": {
+                    "description": "The width of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "At": {
+                    "type": "object",
+                    "properties": {
+                      "X": {
+                        "description": "X coordinate.",
+                        "type": "integer"
+                      },
+                      "Y": {
+                        "description": "Y coordinate.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "X",
+                      "Y"
+                    ],
+                    "description": "The top-left corner of the area."
+                  }
+                },
+                "required": []
+              },
+              "required": [],
+              "description": "Areas on the map to find ocean fish, like on the Beach."
+            },
+            "PondFish": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Height": {
+                    "description": "The height of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "Width": {
+                    "description": "The width of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "At": {
+                    "type": "object",
+                    "properties": {
+                      "X": {
+                        "description": "X coordinate.",
+                        "type": "integer"
+                      },
+                      "Y": {
+                        "description": "Y coordinate.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "X",
+                      "Y"
+                    ],
+                    "description": "The top-left corner of the area."
+                  }
+                },
+                "required": []
+              },
+              "required": [],
+              "description": "Areas on the map to find pond fishing items, like in the default Farm's pond."
+            },
+            "RiverFish": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Height": {
+                    "description": "The height of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "Width": {
+                    "description": "The width of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "At": {
+                    "type": "object",
+                    "properties": {
+                      "X": {
+                        "description": "X coordinate.",
+                        "type": "integer"
+                      },
+                      "Y": {
+                        "description": "Y coordinate.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "X",
+                      "Y"
+                    ],
+                    "description": "The top-left corner of the area."
+                  }
+                },
+                "required": []
+              },
+              "required": [],
+              "description": "Areas on the map to find river fish, like in the Forest."
+            },
+            "TropicalFish": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Height": {
+                    "description": "The height of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "Width": {
+                    "description": "The width of the area.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                  },
+                  "At": {
+                    "type": "object",
+                    "properties": {
+                      "X": {
+                        "description": "X coordinate.",
+                        "type": "integer"
+                      },
+                      "Y": {
+                        "description": "Y coordinate.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "X",
+                      "Y"
+                    ],
+                    "description": "The top-left corner of the area."
+                  }
+                },
+                "required": []
+              },
+              "required": [],
+              "description": "Areas on the map to find tropical freshwater fish, like in the pond on the western part of Ginger Island."
+            }
+          },
+          "required": [
+            "DefaultType"
+          ],
+          "description": "Map fishing areas."
+        },
+        "Forage": {
+          "type": "object",
+          "properties": {
+            "MaximumOnGround": {
+              "description": "The maximum number of forage items allowed to accumulate on the ground.",
+              "type": "integer",
+              "default": 1
+            },
+            "MaximumPerDay": {
+              "description": "The maximum number of tries to spawn forage items.",
+              "type": "integer",
+              "default": 4
+            },
+            "MinimumPerDay": {
+              "description": "The minimum number of tries to spawn forage items.",
+              "type": "integer",
+              "default": 1
+            },
+            "Items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Chance": {
+                    "description": "The percent chance that this forage item will spawn if it is chosen to do so.",
+                    "type": "integer",
+                    "default": 100,
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "GameItem": {
+                    "description": "The game name or ID of the forage item.",
+                    "type": "string"
+                  },
+                  "During": {
+                    "type": "object",
+                    "properties": {
+                      "Fall": {
+                        "description": "During fall.",
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "Spring": {
+                        "description": "During spring.",
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "Summer": {
+                        "description": "During summer.",
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "Winter": {
+                        "description": "During winter.",
+                        "type": "boolean",
+                        "default": false
+                      }
+                    },
+                    "required": [],
+                    "description": "The seasons during which this forage item has a chance to spawn."
+                  }
+                },
+                "required": [
+                  "GameItem"
+                ]
+              },
+              "required": [],
+              "description": "A list of forage items."
+            }
+          },
+          "required": [],
+          "description": "Map forage settings."
+        },
+        "Grass": {
+          "type": "object",
+          "properties": {
+            "NewYearSpawnMode": {
+              "description": "The mode to use for grass spawn.",
+              "$ref": "#/$defs/NewYearSpawnMode"
+            },
+            "Spread": {
+              "description": "Whether or not grass should spread.",
+              "type": "boolean",
+              "default": true
+            },
+            "SpreadInWinter": {
+              "description": "Whether or not grass should spread in winter.",
+              "type": "boolean",
+              "default": false
+            },
+            "SurviveInWinter": {
+              "description": "Whether or not grass should survive in winter.",
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "NewYearSpawnMode"
+          ],
+          "description": "Grass spawn parameters."
+        },
+        "OutdoorSounds": {
+          "type": "object",
+          "properties": {
+            "AppendMode": {
+              "description": "Whether to replace the outdoor sounds defined in the map's properties (BrookSounds in the .tmx file) or to add to them.",
+              "$ref": "#/$defs/AppendMode"
+            },
+            "BabblingBrookSounds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "A list of locations at which to apply a babbling brook sound."
+            },
+            "BigWaterfallSounds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "A list of locations at which to apply a big waterfall sound."
+            },
+            "CracklingFireSounds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "A list of locations at which to apply a crackling fire sound."
+            },
+            "CricketSounds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "A list of locations at which to apply a cricket sound."
+            },
+            "EngineSounds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "A list of locations at which to apply an engine sound."
+            },
+            "WaterfallSounds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "A list of locations at which to apply a waterfall sound."
+            }
+          },
+          "required": [
+            "AppendMode"
+          ],
+          "description": "Outdoor sounds."
+        },
+        "PlaceFences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Type": {
+                "description": "The type of fence or gate to place.",
+                "$ref": "#/$defs/FenceType"
+              },
+              "At": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Height": {
+                      "description": "The height of the area.",
+                      "type": "integer",
+                      "default": 1,
+                      "minimum": 1
+                    },
+                    "Width": {
+                      "description": "The width of the area.",
+                      "type": "integer",
+                      "default": 1,
+                      "minimum": 1
+                    },
+                    "At": {
+                      "type": "object",
+                      "properties": {
+                        "X": {
+                          "description": "X coordinate.",
+                          "type": "integer"
+                        },
+                        "Y": {
+                          "description": "Y coordinate.",
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "X",
+                        "Y"
+                      ],
+                      "description": "The top-left corner of the area."
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "Rectangles on the map at which to place fences."
+              }
+            },
+            "required": [
+              "Type"
+            ]
+          },
+          "required": [],
+          "description": "Fence placement settings."
+        },
+        "Quarry": {
+          "type": "object",
+          "properties": {
+            "Area": {
+              "type": "object",
+              "properties": {
+                "Height": {
+                  "description": "The height of the area.",
+                  "type": "integer",
+                  "default": 1,
+                  "minimum": 1
+                },
+                "Width": {
+                  "description": "The width of the area.",
+                  "type": "integer",
+                  "default": 1,
+                  "minimum": 1
+                },
+                "At": {
+                  "type": "object",
+                  "properties": {
+                    "X": {
+                      "description": "X coordinate.",
+                      "type": "integer"
+                    },
+                    "Y": {
+                      "description": "Y coordinate.",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "X",
+                    "Y"
+                  ],
+                  "description": "The top-left corner of the area."
+                }
+              },
+              "required": [],
+              "description": "The location of the quarry."
+            }
+          },
+          "required": [],
+          "description": "A quarry, like on the hilltop farm, which spawns ores on clear tiles with the 'Type' = 'Dirt' property on the Back layer within the specified area."
+        },
+        "Trees": {
+          "type": "object",
+          "properties": {
+            "AppendMode": {
+              "description": "Whether to replace trees defined in the map's properties (Trees in the .tmx file) or to add to them.",
+              "$ref": "#/$defs/AppendMode"
+            },
+            "OakTrees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "The locations at which to place oak trees."
+            },
+            "MapleTrees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "The locations at which to place maple trees."
+            },
+            "PineTrees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "The locations at which to place pine trees."
+            },
+            "PalmTrees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "The locations at which to place palm trees."
+            },
+            "MushroomTrees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "The locations at which to place mushroom trees."
+            },
+            "MahoganyTrees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ]
+              },
+              "required": [],
+              "description": "The locations at which to place mahogany trees."
+            }
+          },
+          "required": [
+            "AppendMode"
+          ],
+          "description": "The locations of trees to place on the map."
+        },
+        "Weeds": {
+          "type": "object",
+          "properties": {
+            "Disable": {
+              "description": "Whether or not to disable weed spawning entirely. (They'll still be placed where you have Paths tilesheet index 13, 14, or 15.)",
+              "type": "boolean",
+              "default": false
+            },
+            "MaximumPerDay": {
+              "description": "The maximum number of weeds to spawn every day.",
+              "type": "integer",
+              "default": 5,
+              "minimum": 0
+            },
+            "MinimumPerDay": {
+              "description": "The minimum number of weeds to spawn every day.",
+              "type": "integer",
+              "default": 1,
+              "minimum": 0
+            },
+            "NewYearMultiplier": {
+              "description": "When a new year starts, the number by which to multiply the number of weeds spawned for the day.",
+              "type": "integer",
+              "default": 15,
+              "minimum": 1
+            }
+          },
+          "required": [],
+          "description": "Weed spawn settings."
+        }
+      },
+      "required": [],
+      "description": "Outdoors-specific settings."
+    },
+    "Overrides": {
+      "type": "object",
+      "properties": {
+        "AlwaysSeason": {
+          "description": "If set, force the map to always have a specific season. Defaults to disabled.",
+          "$ref": "#/$defs/Season"
+        },
+        "ForageEverywhere": {
+          "description": "Force forage to have a chance to spawn, even indoors.",
+          "type": "boolean",
+          "default": false
+        },
+        "TreesPlantableEverywhere": {
+          "description": "Force trees to be plantable, even indoors.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [],
+      "description": "Map override settings."
+    },
+    "Strings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Key": {
+            "description": "The name of the string.",
+            "type": "string",
+            "not": {
+              "pattern": "[ ]"
+            }
+          },
+          "Value": {
+            "description": "The string itself.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ]
+      },
+      "required": [],
+      "description": "Map property strings usable with map Actions."
+    },
+    "Warps": {
+      "type": "object",
+      "properties": {
+        "AppendMode": {
+          "description": "Whether to replace the warps defined in the map's properties (Warp in the .tmx file) or to add to them.",
+          "$ref": "#/$defs/AppendMode"
+        },
+        "WarpLocations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "To": {
+                "description": "The game location to warp to.",
+                "type": "string",
+                "not": {
+                  "pattern": "[ ]"
+                }
+              },
+              "WarpPairs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "From": {
+                      "type": "object",
+                      "properties": {
+                        "X": {
+                          "description": "X coordinate.",
+                          "type": "integer"
+                        },
+                        "Y": {
+                          "description": "Y coordinate.",
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "X",
+                        "Y"
+                      ],
+                      "description": "The location on the map to warp from."
+                    },
+                    "To": {
+                      "type": "object",
+                      "properties": {
+                        "X": {
+                          "description": "X coordinate.",
+                          "type": "integer"
+                        },
+                        "Y": {
+                          "description": "Y coordinate.",
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "X",
+                        "Y"
+                      ],
+                      "description": "The location on the map to warp to."
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A set of map warps."
+              }
+            },
+            "required": [
+              "To"
+            ]
+          },
+          "required": [],
+          "description": "Map warps."
+        }
+      },
+      "required": [
+        "AppendMode"
+      ],
+      "description": "Map warp settings."
+    }
+  },
+  "required": [
+    "MapFile"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "Indoors"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "Outdoors"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "Outdoors"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "Indoors"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "AppendMode": {
+      "description": "'Append' adds to existing map properties and 'Replace' overwrites map properties.",
+      "type": "string",
+      "anyOf": [
+        {
+          "const": "Append"
+        },
+        {
+          "const": "Replace"
+        }
+      ]
+    },
+    "LightType": {
+      "description": "The game's light style, which is illustrated at https://stardewvalleywiki.com/File:LightReference.png, where 1 is 'Lantern', 2 is 'Window', 4 is 'Sconce', 5 is 'Cauldron', 6 is 'IndoorWindow', 7 is 'Projector', 8 is 'FishTank', 9 is 'WinterTownTreeLights', and 10 is 'Pinpoint'.",
+      "type": "string",
+      "anyOf": [
+        {
+          "const": "Lantern"
+        },
+        {
+          "const": "Window"
+        },
+        {
+          "const": "Sconce"
+        },
+        {
+          "const": "Cauldron"
+        },
+        {
+          "const": "IndoorWindow"
+        },
+        {
+          "const": "Projector"
+        },
+        {
+          "const": "FishTank"
+        },
+        {
+          "const": "WinterTownTreeLights"
+        },
+        {
+          "const": "Pinpoint"
+        }
+      ]
+    },
+    "FishingAreaType": {
+      "description": "Corresponds to the fishing areas.",
+      "type": "string",
+      "anyOf": [
+        {
+          "const": "DesertFish"
+        },
+        {
+          "const": "LakeFish"
+        },
+        {
+          "const": "OceanFish"
+        },
+        {
+          "const": "PondFish"
+        },
+        {
+          "const": "RiverFish"
+        },
+        {
+          "const": "TropicalFish"
+        }
+      ]
+    },
+    "NewYearSpawnMode": {
+      "description": "When a new year starts, 'Paths' causes grass to spawn using grass map paths tilesheet index 22, or 'Random' causes grass to spawn randomly.",
+      "type": "string",
+      "anyOf": [
+        {
+          "const": "Paths"
+        },
+        {
+          "const": "Random"
+        }
+      ]
+    },
+    "FenceType": {
+      "description": "'HardwoodFence' is a Hardwood Fence, 'WoodFence' is a Wood Fence, 'StoneFence' is a stone fence, 'IronFence' is an Iron Fence, and 'Gate' is a Gate.",
+      "type": "string",
+      "anyOf": [
+        {
+          "const": "HardwoodFence"
+        },
+        {
+          "const": "WoodFence"
+        },
+        {
+          "const": "StoneFence"
+        },
+        {
+          "const": "IronFence"
+        },
+        {
+          "const": "Gate"
+        }
+      ]
+    },
+    "Season": {
+      "description": "Corresponds to the game season.",
+      "type": "string",
+      "anyOf": [
+        {
+          "const": "Spring"
+        },
+        {
+          "const": "Summer"
+        },
+        {
+          "const": "Fall"
+        },
+        {
+          "const": "Winter"
+        }
+      ]
+    }
+  }
+}

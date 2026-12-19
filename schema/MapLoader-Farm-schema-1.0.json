@@ -1,0 +1,1649 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/spakov/MapLoader/raw/refs/heads/release/v1.0/schema/MapLoader-Farm-schema-1.0.json",
+  "type": "object",
+  "properties": {
+    "Description": {
+      "description": "The farm type description, as displayed in the new farm UI.",
+      "type": "string",
+      "not": {
+        "pattern": "[_]"
+      }
+    },
+    "Icon": {
+      "description": "The icon associated with the farm type, as displayed in the new farm UI. Defaults to the icon included with this mod.",
+      "type": "string"
+    },
+    "Name": {
+      "description": "The farm type name, as displayed in the new farm UI.",
+      "type": "string",
+      "not": {
+        "pattern": "[_]"
+      }
+    },
+    "WorldMap": {
+      "description": "The farm image to overlay in place on the world map. Defaults to the world map image included with this mod.",
+      "type": "string"
+    },
+    "Buildings": {
+      "type": "object",
+      "properties": {
+        "Farmhouse": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of the farmhouse. Note that this is the location of the tile immediately outside the door, not the top-left corner."
+        },
+        "GrandpaShrine": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of Grandpa's shrine."
+        },
+        "Greenhouse": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of the greenhouse."
+        },
+        "PetBowl": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of the pet bowl."
+        },
+        "ShippingBin": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of the shipping bin."
+        },
+        "SpouseArea": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of the spouse area."
+        }
+      },
+      "required": [],
+      "description": "Built-in farm buildings located on the farm."
+    },
+    "EntryPoints": {
+      "type": "object",
+      "properties": {
+        "Backwoods": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location to appear on the map when entering from the Backwoods."
+        },
+        "BusStop": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location to appear on the map when entering from the Bus Stop."
+        },
+        "FarmCave": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location to appear on the map when entering from the Farm Cave."
+        },
+        "Forest": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location to appear on the map when entering from the Cindersap Forest."
+        },
+        "WarpTotem": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location to appear on the map when using the Warp Totem to return home. Defaults to .Map.DefaultEntryPoint."
+        }
+      },
+      "required": [],
+      "description": "Entry points to the farm."
+    },
+    "Forage": {
+      "type": "object",
+      "properties": {
+        "BeachForage": {
+          "description": "Whether to allow beach forage to spawn on clear tiles with the 'BeachSpawn' = 'T' property on the Back layer.",
+          "type": "boolean",
+          "default": false
+        },
+        "ForestForage": {
+          "description": "Whether to allow forest forage to spawn on clear tiles with the 'Type' = 'Grass' property on the Back layer.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [],
+      "description": "Farm 'extra' forage settings."
+    },
+    "Game": {
+      "type": "object",
+      "properties": {
+        "SpawnMonstersAtNight": {
+          "description": "Whether to spawn monsters at night.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [],
+      "description": "Game settings associated with the farm."
+    },
+    "PlaceBuildings": {
+      "type": "object",
+      "properties": {
+        "SkipRaisingAnimalsQuest": {
+          "description": "Whether to skip the 'Raising Animals' quest that Robin gives out after completing the 'Getting Started' quest.",
+          "type": "boolean",
+          "default": false
+        },
+        "Barns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the building."
+              },
+              "BrownCows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of brown cows to put in the barn."
+              },
+              "Ostriches": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of ostriches to put in the barn."
+              },
+              "WhiteCows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of white cows to put in the barn."
+              }
+            },
+            "required": []
+          },
+          "required": [],
+          "description": "Barns to place on the farm."
+        },
+        "BigBarns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the building."
+              },
+              "BrownCows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of brown cows to put in the barn."
+              },
+              "Ostriches": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of ostriches to put in the barn."
+              },
+              "WhiteCows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of white cows to put in the barn."
+              },
+              "Goats": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of goats to put in the barn."
+              }
+            },
+            "required": []
+          },
+          "required": [],
+          "description": "Big barns to place on the farm."
+        },
+        "DeluxeBarns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the building."
+              },
+              "BrownCows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of brown cows to put in the barn."
+              },
+              "Ostriches": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of ostriches to put in the barn."
+              },
+              "WhiteCows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of white cows to put in the barn."
+              },
+              "Goats": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of goats to put in the barn."
+              },
+              "Pigs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of pigs to put in the barn."
+              },
+              "Sheep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of sheep to put in the barn."
+              }
+            },
+            "required": []
+          },
+          "required": [],
+          "description": "Deluxe barns to place on the farm."
+        },
+        "Coops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the building."
+              },
+              "BlueChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of blue chickens to put in the coop."
+              },
+              "BrownChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of brown chickens to put in the coop."
+              },
+              "WhiteChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of white chickens to put in the coop."
+              }
+            },
+            "required": []
+          },
+          "required": [],
+          "description": "Coops to place on the farm."
+        },
+        "BigCoops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the building."
+              },
+              "BlueChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of blue chickens to put in the coop."
+              },
+              "BrownChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of brown chickens to put in the coop."
+              },
+              "WhiteChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of white chickens to put in the coop."
+              },
+              "Dinosaurs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of dinosaurs to put in the coop."
+              },
+              "Ducks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of ducks to put in the coop."
+              },
+              "GoldenChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of golden chickens to put in the coop."
+              },
+              "VoidChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of void chickens to put in the coop."
+              }
+            },
+            "required": []
+          },
+          "required": [],
+          "description": "Big coops to place on the farm."
+        },
+        "DeluxeCoops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the building."
+              },
+              "BlueChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of blue chickens to put in the coop."
+              },
+              "BrownChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of brown chickens to put in the coop."
+              },
+              "WhiteChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of white chickens to put in the coop."
+              },
+              "Dinosaurs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of dinosaurs to put in the coop."
+              },
+              "Ducks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of ducks to put in the coop."
+              },
+              "GoldenChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of golden chickens to put in the coop."
+              },
+              "VoidChickens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of void chickens to put in the coop."
+              },
+              "Rabbits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Name": {
+                      "description": "The animal's name.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Name"
+                  ]
+                },
+                "required": [],
+                "description": "A list of rabbits to put in the coop."
+              }
+            },
+            "required": []
+          },
+          "required": [],
+          "description": "Deluxe coops to place on the farm."
+        },
+        "FishPonds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the building."
+              },
+              "Fish": {
+                "type": "object",
+                "properties": {
+                  "Count": {
+                    "description": "The number of fish to place in the pond.",
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1,
+                    "maximum": 9
+                  },
+                  "GameItem": {
+                    "description": "The game name or ID of this fish.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "GameItem"
+                ],
+                "description": "A fish to place in the pond."
+              }
+            },
+            "required": []
+          },
+          "required": [],
+          "description": "Fish ponds to place on the farm."
+        },
+        "Mills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "X": {
+                "description": "X coordinate.",
+                "type": "integer"
+              },
+              "Y": {
+                "description": "Y coordinate.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "X",
+              "Y"
+            ]
+          },
+          "required": [],
+          "description": "The locations of mills to place on the farm."
+        },
+        "Sheds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "X": {
+                "description": "X coordinate.",
+                "type": "integer"
+              },
+              "Y": {
+                "description": "Y coordinate.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "X",
+              "Y"
+            ]
+          },
+          "required": [],
+          "description": "The locations of sheds to place on the farm."
+        },
+        "BigSheds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "X": {
+                "description": "X coordinate.",
+                "type": "integer"
+              },
+              "Y": {
+                "description": "Y coordinate.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "X",
+              "Y"
+            ]
+          },
+          "required": [],
+          "description": "The locations of big sheds to place on the farm."
+        },
+        "Silos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "X": {
+                "description": "X coordinate.",
+                "type": "integer"
+              },
+              "Y": {
+                "description": "Y coordinate.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "X",
+              "Y"
+            ]
+          },
+          "required": [],
+          "description": "The locations of silos to place on the farm."
+        },
+        "SlimeHutches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SkipEvent": {
+                "description": "Whether to skip the Marlon visit immediately after building a slime hutch.",
+                "type": "boolean",
+                "default": false
+              },
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the building."
+              },
+              "BlackSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of black slimes to put in the hutch."
+              },
+              "BlueSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of blue slimes to put in the hutch."
+              },
+              "CopperSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of copper slimes to put in the hutch."
+              },
+              "DiamondSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of diamond slimes to put in the hutch. These always drop diamonds."
+              },
+              "GoldSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of gold slimes to put in the hutch."
+              },
+              "GreenSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of green slimes to put in the hutch."
+              },
+              "IronSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of iron slimes to put in the hutch."
+              },
+              "PrismaticSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of prismatic slimes to put in the hutch. They're pretty, but drop Prismatic Jelly, which is nearly always useless."
+              },
+              "PurpleSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of purple slimes to put in the hutch."
+              },
+              "RedSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of red slimes to put in the hutch."
+              },
+              "SeaSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of sea slimes to put in the hutch. These are the ones that drop items as in the Blue Earth portion of the dangerous Mines."
+              },
+              "TigerSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of tiger slimes to put in the hutch."
+              },
+              "YellowSlimes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirstGeneration": {
+                      "description": "Whether or not this should be a first-generation slime.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ForceSpecial": {
+                      "description": "Whether or not to force this to be a 'special' slime, i.e., one with a star on its antenna. Note that even if this is false, there is still a chance that the game will make a special slime.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "Sex": {
+                      "description": "The slime's sex.",
+                      "$ref": "#/$defs/Sex"
+                    }
+                  },
+                  "required": []
+                },
+                "required": [],
+                "description": "A list of yellow slimes to put in the hutch."
+              }
+            },
+            "required": []
+          },
+          "required": [],
+          "description": "Slime hutches to place on the farm. Slimes are deceptively complex and I highly recommend reading the Stardew Valley Wiki Slime page."
+        },
+        "Stable": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of a stable to place on the farm."
+        },
+        "Wells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "X": {
+                "description": "X coordinate.",
+                "type": "integer"
+              },
+              "Y": {
+                "description": "Y coordinate.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "X",
+              "Y"
+            ]
+          },
+          "required": [],
+          "description": "The locations of wells to place on the farm."
+        },
+        "EarthObelisk": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of an earth obelisk to place on the farm."
+        },
+        "WaterObelisk": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of a water obelisk to place on the farm."
+        },
+        "DesertObelisk": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of a desert obelisk to place on the farm."
+        },
+        "IslandObelisk": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of an island obelisk to place on the farm."
+        },
+        "JunimoHuts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "X": {
+                "description": "X coordinate.",
+                "type": "integer"
+              },
+              "Y": {
+                "description": "Y coordinate.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "X",
+              "Y"
+            ]
+          },
+          "required": [],
+          "description": "The locations of Junimo huts to place on the farm."
+        },
+        "GoldClock": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of a gold clock to place on the farm."
+        }
+      },
+      "required": [],
+      "description": "Buildings to place on the farm."
+    }
+  },
+  "required": [
+    "Description",
+    "Name"
+  ],
+  "$defs": {
+    "Sex": {
+      "description": "'Female' for a female slime or 'Male' for a male slime. Defaults to 51% chance of female.",
+      "type": "string",
+      "anyOf": [
+        {
+          "const": "Female"
+        },
+        {
+          "const": "Male"
+        }
+      ]
+    }
+  }
+}

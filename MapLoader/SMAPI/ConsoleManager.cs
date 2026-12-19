@@ -262,7 +262,6 @@ namespace MapLoader.SMAPI
 
             if (args.Length < 2)
             {
-                // TODO: replace this with something else
                 Log(
                     I18n.ConsoleManager_Info_Info(
                         name: _modManager.Name,

@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/spakov/MapLoader/raw/refs/heads/release/v1.0/schema/MapLoader-Farmhouse-schema-1.0.json",
+  "type": "object",
+  "properties": {
+    "UseMapMusic": {
+      "description": "Whether to use music configured on the map. Transitions seamlessly between the Farmhouse and Farm if enabled. Does nothing if the map does not configure music.",
+      "type": "boolean",
+      "default": false
+    },
+    "Decor": {
+      "type": "object",
+      "properties": {
+        "Flooring": {
+          "description": "The index of the flooring to apply in the Maps/walls_and_floors tilesheet.",
+          "type": "string",
+          "default": "0"
+        },
+        "Wallpaper": {
+          "description": "The index of the wallpaper to apply in the Maps/walls_and_floors tilesheet.",
+          "type": "string",
+          "default": "0"
+        }
+      },
+      "required": [],
+      "description": "Farmhouse decor."
+    },
+    "Gift": {
+      "type": "object",
+      "properties": {
+        "AppendMode": {
+          "description": "Whether to replace the start gift items defined in the map's properties (FarmHouseStarterGift in the .tmx file) or to add to them.",
+          "$ref": "#/$defs/AppendMode"
+        },
+        "At": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "description": "X coordinate.",
+              "type": "integer"
+            },
+            "Y": {
+              "description": "Y coordinate.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "X",
+            "Y"
+          ],
+          "description": "The location of the start gift in the farmhouse."
+        },
+        "Items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Count": {
+                "description": "The number of this item to include.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "GameItem": {
+                "description": "The game name or ID of this item.",
+                "type": "string",
+                "not": {
+                  "pattern": "[ ]"
+                }
+              }
+            },
+            "required": [
+              "Count",
+              "GameItem"
+            ]
+          },
+          "required": [],
+          "description": "Farmhouse start gift items."
+        }
+      },
+      "required": [
+        "AppendMode"
+      ],
+      "description": "The start gift in the farmhouse on the first day."
+    },
+    "PlaceFurniture": {
+      "type": "object",
+      "properties": {
+        "AppendMode": {
+          "description": "Whether to replace furniture defined in the map's properties (FarmHouseFurniture in the .tmx file) or to add to them.",
+          "$ref": "#/$defs/AppendMode"
+        },
+        "Pieces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "GameItem": {
+                "description": "The game name or ID of the piece of furniture.",
+                "type": "string",
+                "not": {
+                  "pattern": "[ ]"
+                }
+              },
+              "Rotations": {
+                "description": "Rotate this many times before placing.",
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 3
+              },
+              "At": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "description": "X coordinate.",
+                    "type": "integer"
+                  },
+                  "Y": {
+                    "description": "Y coordinate.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "X",
+                  "Y"
+                ],
+                "description": "The location of the piece of furniture within the farmhouse."
+              },
+              "Holding": {
+                "type": "object",
+                "properties": {
+                  "GameItem": {
+                    "description": "The game name or ID of the piece of furniture.",
+                    "type": "string",
+                    "not": {
+                      "pattern": "[ ]"
+                    }
+                  },
+                  "Rotations": {
+                    "description": "Rotate this many times before placing.",
+                    "type": "integer",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "At": {
+                    "type": "object",
+                    "properties": {
+                      "X": {
+                        "description": "X coordinate.",
+                        "type": "integer"
+                      },
+                      "Y": {
+                        "description": "Y coordinate.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "X",
+                      "Y"
+                    ],
+                    "description": "The location of the piece of furniture within the farmhouse."
+                  }
+                },
+                "required": [
+                  "GameItem"
+                ],
+                "description": "Another piece of furniture to go on top of this one (e.g., a plant on a table)."
+              }
+            },
+            "required": [
+              "GameItem"
+            ]
+          },
+          "required": [],
+          "description": "Pieces of farmhouse furniture."
+        }
+      },
+      "required": [
+        "AppendMode"
+      ],
+      "description": "Farmhouse furniture."
+    }
+  },
+  "required": [],
+  "$defs": {
+    "AppendMode": {
+      "description": "'Append' adds to existing map properties and 'Replace' overwrites map properties.",
+      "type": "string",
+      "anyOf": [
+        {
+          "const": "Append"
+        },
+        {
+          "const": "Replace"
+        }
+      ]
+    }
+  }
+}

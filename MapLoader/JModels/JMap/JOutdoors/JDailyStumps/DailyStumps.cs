@@ -1,6 +1,4 @@
-﻿using MapLoader.JModels;
-using MapLoader.JModels.JCommon;
-using MapLoader.JModels.JMap.JOutdoors;
+﻿using MapLoader.JModels.JCommon;
 using System.Collections.Generic;
 
 namespace MapLoader.JModels.JMap.JOutdoors.JDailyStumps

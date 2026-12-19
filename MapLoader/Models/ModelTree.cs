@@ -538,9 +538,6 @@ namespace MapLoader.Models
                 s_enums = new();
 
                 document["$schema"] = "https://json-schema.org/draft/2020-12/schema";
-
-                Version version = Assembly.GetExecutingAssembly().GetName().Version!;
-                document["$id"] = $"https://sm.spakov.com/{version.Major}.{version.Minor}/schema.json";
             }
 
             document["type"] = _model.GetType().Equals(typeof(ListModel))

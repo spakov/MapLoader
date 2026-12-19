@@ -276,7 +276,7 @@ namespace MapLoader.SMAPI.EventHandlers.MapEventHandlers
             }
 
             map.FishAreas.Add(
-                key: fishingAreas.As<string>("DefaultType", patched: true),
+                key: areaNames[fishingAreas.As<string>("DefaultType", patched: true)],
                 value: new()
             );
         }

@@ -468,8 +468,6 @@ namespace MapLoader.Fields
             }
         }
 
-        // TODO: eliminate this method, have caller use GenerateDescription()
-        // instead (or cast value). Move this logic to caller.
         /// <summary>
         /// Converts the field to a JSON document.
         /// </summary>

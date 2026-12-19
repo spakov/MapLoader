@@ -26,23 +26,6 @@ namespace MapLoader.Fields
         /// </summary>
         public string? DocKey { get; init; }
 
-        // TODO: a few more restrictions with this to make life easier for JSON
-        // Schema:
-        //   - Must be !Required
-        //   - Same goes for Models.Schema
-        //   - Algorithm idea for (a, b, c):
-        //     - if:
-        //       - required: a
-        //     - then:
-        //       - not required: b, c
-        //     - if:
-        //       - required: b
-        //     - then:
-        //       - not required: a, c
-        //     - if:
-        //       - required: c
-        //     - then:
-        //       - not required: a, b
         /// <summary>
         /// If other Fields in the same Model have the same <see
         /// cref="MutexKey"/>, only one can be configured.
