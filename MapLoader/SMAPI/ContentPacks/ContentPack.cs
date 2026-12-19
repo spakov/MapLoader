@@ -79,6 +79,9 @@ namespace MapLoader.SMAPI.ContentPacks
         /// <returns></returns>
         public T Load<T>(string path) where T : notnull => _iContentPack.ModContent.Load<T>(path);
 
+        /// <inheritdoc cref="ModManager.LoadModAsset"/>
+        public T LoadModAsset<T>(string relativePath) where T : notnull => _contentPackManager.LoadModAsset<T>(relativePath);
+
         /// <inheritdoc cref="ContentPackManager.Trace"/>
         public void Trace(string message) => _contentPackManager.Trace(I18n.Message_ContentPack(Name, message));
 

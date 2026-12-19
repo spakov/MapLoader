@@ -76,7 +76,7 @@ namespace MapLoader.Models.MFarm
                 {
                     if (!data.Has(path))
                     {
-                        if (!File.Exists(ModelTree.ModelManager.ModAssets.Icon))
+                        if (!File.Exists(ModelTree.ModelManager.ModAssets.Absolute(ModelTree.ModelManager.ModAssets.Icon)))
                         {
                             throw new ModelAssetNotFoundException(
                                 Criticality.FarmBreaking,
@@ -102,7 +102,7 @@ namespace MapLoader.Models.MFarm
                 {
                     if (!data.Has(path))
                     {
-                        if (!File.Exists(ModelTree.ModelManager.ModAssets.WorldMap))
+                        if (!File.Exists(ModelTree.ModelManager.ModAssets.Absolute(ModelTree.ModelManager.ModAssets.WorldMap)))
                         {
                             throw new ModelAssetNotFoundException(
                                 Criticality.FarmBreaking,

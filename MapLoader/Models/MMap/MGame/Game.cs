@@ -42,7 +42,7 @@ namespace MapLoader.Models.MMap.MGame
                 {
                     if (data.As<bool>(path))
                     {
-                        if (!File.Exists(modelTree.ModelManager.ModAssets.DownArrow))
+                        if (!File.Exists(modelTree.ModelManager.ModAssets.Absolute(modelTree.ModelManager.ModAssets.DownArrow)))
                         {
                             throw new ModelAssetNotFoundException(
                                 criticality,

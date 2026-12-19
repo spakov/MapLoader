@@ -61,6 +61,15 @@ namespace MapLoader
         /// path="/param[@name='assetName']"/></param>
         public void InvalidateAssetCache(string assetKey) => _helper.GameContent.InvalidateCache(assetKey);
 
+        /// <summary>
+        /// Loads an asset from the mod's own directory.
+        /// </summary>
+        /// <typeparam name="T">The asset type.</typeparam>
+        /// <param name="relativePath">The asset path, relative to the mod's
+        /// directory.</param>
+        /// <returns>The asset.</returns>
+        public T LoadModAsset<T>(string relativePath) where T : notnull => _helper.ModContent.Load<T>(relativePath);
+
         /// <inheritdoc cref="IMonitor.Log"/>
         /// <remarks>This method is only for <see cref="ConsoleManager"/> to use;
         /// use <see cref="ConsoleManager.Trace"/>, <see

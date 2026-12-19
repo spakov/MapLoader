@@ -49,7 +49,7 @@ namespace MapLoader.SMAPI.EventHandlers.MapEventHandlers
 
                                 try
                                 {
-                                    downArrow = Load<IRawTextureData>(ContentPack.ModAssets.DownArrow);
+                                    downArrow = ContentPack.LoadModAsset<IRawTextureData>(ContentPack.ModAssets.DownArrow);
                                 }
                                 catch (Exception e)
                                 {

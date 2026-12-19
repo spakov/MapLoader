@@ -48,6 +48,9 @@ namespace MapLoader.SMAPI.ContentPacks
         /// <inheritdoc cref="ModManager.DocKey"/>
         public string DocKey(string key) => _modManager.DocKey(key);
 
+        /// <inheritdoc cref="ModManager.LoadModAsset"/>
+        public T LoadModAsset<T>(string relativePath) where T : notnull => _modManager.LoadModAsset<T>(relativePath);
+
         /// <inheritdoc cref="ModManager.InvalidateAssetCache"/>
         public void InvalidateAssetCache(string assetKey) => _modManager.InvalidateAssetCache(assetKey);
 
