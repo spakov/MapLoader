@@ -131,6 +131,8 @@ dotnet build -p:EnableModDeploy=false # builds without copying to Mods/
 
 Works on Windows and Linux.
 
+To publish a release, see [docs/RELEASING.md](docs/RELEASING.md).
+
 ## Mod details
 * **Nexus Mods**: Coming soon
 * **GitHub**: [Link](https://github.com/spakov/MapLoader)

@@ -1,0 +1,66 @@
+name: nexus
+
+# Uploads a published GitHub release's zip to Nexus Mods as a new version of
+# an existing file. The first upload to a new mod page must be done by hand.
+#
+# Setup (repository settings → Secrets and variables → Actions):
+#   Secret   NEXUSMODS_API_KEY  https://www.nexusmods.com/settings/api-keys
+#   Variable NEXUS_MOD_ID       Mod ID from the mod page URL
+#   Variable NEXUS_FILE_ID      File ID ("Advanced" on the mod page's Files tab)
+#
+# Skipped until NEXUS_FILE_ID is set.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to upload (e.g., v1.0.1)"
+        required: true
+
+jobs:
+  upload:
+    if: vars.NEXUS_FILE_ID != ''
+    runs-on: ubuntu-latest
+
+    env:
+      Tag: ${{ github.event.release.tag_name || inputs.tag }}
+      ReleaseNotes: "release-notes.md"
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.Tag }}
+
+      - name: Download release zip
+        id: zip
+        run: |
+          Version="${Tag#v}"
+          gh release download "$Tag" --pattern "MapLoader-$Version.zip"
+          echo "version=$Version" >> "$GITHUB_OUTPUT"
+          echo "file=MapLoader-$Version.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Extract changelog
+        id: changelog
+        run: |
+          {
+            echo "text<<__CHANGELOG__"
+            awk -v heading="## ${{ steps.zip.outputs.version }}" \
+              '/^## / { inside = ($0 == heading); next } inside && NF' "$ReleaseNotes"
+            echo "__CHANGELOG__"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload to Nexus Mods
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          mod_id: ${{ vars.NEXUS_MOD_ID }}
+          file_id: ${{ vars.NEXUS_FILE_ID }}
+          filename: ${{ steps.zip.outputs.file }}
+          version: ${{ steps.zip.outputs.version }}
+          display_name: Map Loader ${{ steps.zip.outputs.version }}
+          changelog: ${{ steps.changelog.outputs.text }}
+          archive_existing_version: true
+          update_mod_version: true

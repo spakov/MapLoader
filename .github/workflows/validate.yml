@@ -1,0 +1,37 @@
+name: validate
+
+on:
+  push:
+  merge_group:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    env:
+      Manifest: "MapLoader/manifest.json"
+      ReleaseNotes: "release-notes.md"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            python3 -m json.tool "$file" > /dev/null || { echo "::error file=$file::Invalid JSON"; status=1; }
+          done < <(find . -path ./.git -prune -o \( -path '*/bin' -o -path '*/obj' \) -prune -o -name '*.json' -print0)
+          exit $status
+
+      - name: Verify release notes
+        run: |
+          Version=$(jq -r .Version "$Manifest")
+          echo "Checking release notes for version $Version..."
+          grep -Fxq "## $Version" "$ReleaseNotes" || { echo "::error file=$ReleaseNotes::No '## $Version' entry"; exit 1; }
+
+      - name: Verify tag matches manifest
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          Version=$(jq -r .Version "$Manifest")
+          [ "${GITHUB_REF_NAME#v}" = "$Version" ] || { echo "::error::Tag $GITHUB_REF_NAME does not match manifest version $Version"; exit 1; }
