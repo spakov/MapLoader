@@ -13,16 +13,11 @@
     <WarningLevel>9999</WarningLevel>
   </PropertyGroup>
 
-  <Target Name="UpdateManifestVersion" BeforeTargets="BeforeBuild" DependsOnTargets="GetBuildVersion">
-    <Message Importance="High" Text="Updating manifest.json with version $(BuildVersionSimple)" />
-    <JsonPoke ContentPath="manifest.json" Query="$.Version" Value="$(BuildVersionSimple)" />
-  </Target>
-
   <ItemGroup>
-    <PackageReference Include="JsonPoke" Version="1.2.0" />
     <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
     <PackageReference Include="Pathoschild.Stardew.ModTranslationClassBuilder" Version="2.2.1" />
     <AdditionalFiles Include="i18n/default.json" />
+    <None Include="../LICENSE;../README.md;../release-notes.md" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
